@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# TODO: rewrite all
+
+if [ -z "$1" ]; then
+    echo "Usage: $0 \"search query\""
+    exit 1
+fi
+
+QUERY="$1"
+
+ENCODED_QUERY=$(jq -rn --arg q "$QUERY" '$q | @uri')
+
+curl -s "http://127.0.0.1:8888/search?q=${ENCODED_QUERY}&format=json" | \
+jq -r '.results[] | "Link: \(.url)\nTitle: \(.title)\nSummary: \(.content)\n"'

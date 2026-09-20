@@ -47,6 +47,7 @@
       when: missing_packages | length > 0
       become: true
 
+    # TODO: move searxng to base
     # TODO: make run from non-root
     - name: Template SearXNG settings.yml
       ansible.builtin.template:
