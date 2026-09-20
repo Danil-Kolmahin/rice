@@ -2140,7 +2140,7 @@ c.tabs.padding = {'top': 0, 'bottom': 0, 'left': 0, 'right': 5}
 ## Page to open if :open -t/-b/-w is used without URL. Use `about:blank`
 ## for a blank page.
 ## Type: FuzzyUrl
-# c.url.default_page = 'https://start.duckduckgo.com/' # TODO: open bookmarks here
+c.url.default_page = 'http://127.0.0.1:8888' # TODO: open bookmarks here
 
 ## URL segments where `:navigate increment/decrement` will search for a
 ## number.
@@ -2177,11 +2177,11 @@ c.tabs.padding = {'top': 0, 'bottom': 0, 'left': 0, 'right': 5}
 ## the search engine name to the search term, e.g. `:open google
 ## qutebrowser`.
 ## Type: Dict
-# c.url.searchengines = {'DEFAULT': 'https://duckduckgo.com/?q={}'}
+c.url.searchengines = {'DEFAULT': 'http://127.0.0.1:8888/search?q={}'}
 
 ## Page(s) to open at the start.
 ## Type: List of FuzzyUrl, or FuzzyUrl
-# c.url.start_pages = ['https://start.duckduckgo.com']
+c.url.start_pages = ['http://127.0.0.1:8888']
 
 ## URL parameters to strip when yanking a URL.
 ## Type: List of String
