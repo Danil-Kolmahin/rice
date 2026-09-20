@@ -26,6 +26,8 @@ vim.lsp.config.bashls = {
 }
 vim.lsp.enable('lua_ls')
 vim.lsp.enable('bashls')
+vim.lsp.enable('ts_ls')
+vim.lsp.enable('eslint')
 vim.lsp.enable('ansiblels')
 vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(ev)

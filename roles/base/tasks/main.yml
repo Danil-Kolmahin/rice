@@ -44,6 +44,7 @@
           - bash-language-server
           - shellcheck # bash-language-server linter
           - shfmt # bash-language-server prettier
+          - typescript-language-server
           - ansible-lint # ansible-language-server linter
           - ranger # file manager
           - bc # calculator
@@ -113,6 +114,7 @@
           - opencode-bin
           - models-bin
           - pi-coding-agent
+          - vscode-langservers-extracted
           - ansible-language-server
       ansible.builtin.command:
         cmd: "pacman -Qi {{ item }}"
