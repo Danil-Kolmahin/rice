@@ -2537,3 +2537,6 @@ config.bind('m', f'open -- file://{HOME}/projects/web-marks/index.html')
 
 config.bind('zf', 'config-cycle statusbar.show never always;; config-cycle tabs.show never always;; fullscreen')
 config.bind('zF', 'config-cycle statusbar.show never always;; config-cycle tabs.show never always')
+
+# TODO: add dmenu like userscript to open chosen bookmark in browser
+config.bind('ab', 'spawn --userscript ~/.local/bin/bm add "{url}" --name "{title}" --path unsorted')

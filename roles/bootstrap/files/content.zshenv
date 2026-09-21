@@ -33,5 +33,6 @@ export AWS_SHARED_CREDENTIALS_FILE="$XDG_CONFIG_HOME"/aws/credentials
 export AWS_CONFIG_FILE="$XDG_CONFIG_HOME"/aws/config
 export ANSIBLE_HOME="$XDG_DATA_HOME"/ansible # TODO: fix, does not have effect
 export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME"/claude
+export BOOKMARKS_DIR="$HOME/notes/web-marks"
 
 export ELECTRON_OZONE_PLATFORM_HINT=auto # instead of --ozone-platform=wayland for apps like vscode

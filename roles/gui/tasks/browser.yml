@@ -105,12 +105,22 @@
     - name: Enable and start SearXNG service
       ansible.builtin.systemd_service:
         name: searxng.service
-        enabled: yes
+        enabled: true
         state: started
-        daemon_reload: yes
+        daemon_reload: true
       become: true
 
     - name: Add backup browser
       community.general.flatpak:
         name:
           - io.github.ungoogled_software.ungoogled_chromium
+
+    - name: Check installed uv tools
+      ansible.builtin.command: uv tool list
+      register: uv_tools_list
+      changed_when: false
+      failed_when: false
+
+    - name: Install bkmrk via uv
+      ansible.builtin.command: uv tool install bkmrk
+      when: "'bkmrk' not in uv_tools_list.stdout"
