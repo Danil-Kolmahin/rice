@@ -103,6 +103,7 @@
           - cava # audio visualization tool
           - torbrowser-launcher # the only way to run tor from pacman
           - pandoc-cli # common markdown file formats converter
+          - texlive # everything LaTeX # TODO: 3Gb, better to move somewhere as optional
         state: present
       become: true
 
