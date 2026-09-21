@@ -21,6 +21,7 @@
         name:
         # system maintainability
           - pacman-contrib # paccache, pacdiff
+          - clamav # antivirus
         # base system standards
           - upower
           - tlp
