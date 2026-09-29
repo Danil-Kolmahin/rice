@@ -35,6 +35,7 @@ themes:
     CE_CYAN_BR    : "C2E4F0"
     CF_WHITE_BR   : "D8E8F0"
   DUNE:
+    wallpaper: ~/media/screensavers/pexels-nadin-nadin-653357083-18798205.png
     C0_BLACK      : "E8D2A0"
     C1_RED        : "A8502C"
     C2_GREEN      : "7A6A2E"
@@ -52,7 +53,7 @@ themes:
     CE_CYAN_BR    : "5CA8A8"
     CF_WHITE_BR   : "4A2E14"
   CYBERPUNK:
-    wallpaper: ~/.local/share/wallpapers/Every_pixel_has_a_random_color.png
+    wallpaper: ~/media/screensavers/Every_pixel_has_a_random_color.png
     C0_BLACK      : "D400D4"
     C1_RED        : "FF073A"
     C2_GREEN      : "00FF9C"
@@ -121,7 +122,7 @@ themes:
     CE_CYAN_BR    : "2EE6C8"
     CF_WHITE_BR   : "FFD400"
   AKA-FUJI:
-    wallpaper: ~/.local/share/wallpapers/image-from-rawpixel-id-7642633-jpeg.jpg
+    wallpaper: ~/media/screensavers/image-from-rawpixel-id-7642633-jpeg.jpg
     C0_BLACK      : "1A4B4C"
     C1_RED        : "C83E2B"
     C2_GREEN      : "226F54"
