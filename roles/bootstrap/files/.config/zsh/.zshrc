@@ -7,10 +7,68 @@ SAVEHIST=999999999
 setopt PROMPT_SUBST
 setopt EXTENDED_HISTORY
 setopt INC_APPEND_HISTORY_TIME
+setopt HIST_VERIFY
+setopt INTERACTIVE_COMMENTS
+
+zmodload zsh/complist
+autoload -Uz compinit
+mkdir -p "$XDG_CACHE_HOME/zsh"
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' special-dirs true
+_comp_options+=(globdots)
+
+toggle-comment() {
+  if [[ $BUFFER == '#'* ]]; then
+    BUFFER="${BUFFER#\#}"
+  else
+    BUFFER="#$BUFFER"
+  fi
+}
+zle -N toggle-comment
+bindkey -M vicmd '#' toggle-comment
+# bindkey -M viins '\e#' toggle-comment
+
+function zle-keymap-select {
+  if [[ ${KEYMAP} == vicmd ]] ||
+     [[ $1 = 'block' ]]; then
+    echo -ne '\e[1 q'
+  elif [[ ${KEYMAP} == main ]] ||
+       [[ ${KEYMAP} == viins ]] ||
+       [[ ${KEYMAP} = '' ]] ||
+       [[ $1 = 'underline' ]]; then
+    echo -ne '\e[3 q'
+  fi
+}
+zle -N zle-keymap-select
+zle-line-init() {
+    zle -K viins
+    echo -ne "\e[3 q"
+}
+zle -N zle-line-init
+echo -ne '\e[3 q'
+
+rangercd () {
+    tmp="$(mktemp)"
+    ranger --choosedir="$tmp" "$@"
+    if [ -f "$tmp" ]; then
+        dir="$(cat "$tmp")"
+        rm -f "$tmp"
+        [ -d "$dir" ] && [ "$dir" != "$(pwd)" ] && cd "$dir"
+    fi
+}
+bindkey -s '^o' 'rangercd\n'
+
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey -M vicmd v edit-command-line
+
+setopt VI
 
 preexec() {
   print -Pn "\e]0;Terminal - $1\a" # set terminal title to first cmd word
-
+  echo -ne '\e[3 q'
   PROMPT_TIMER=$(date +%s%3N)
 }
 
