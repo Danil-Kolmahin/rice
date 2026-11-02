@@ -47,6 +47,7 @@
           - shfmt # bash-language-server prettier
           - typescript-language-server
           - ansible-lint # ansible-language-server linter
+          - tree-sitter-cli
           - ranger # file manager
           - bc # calculator
           - curl

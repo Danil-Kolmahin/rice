@@ -1,6 +1,7 @@
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.termguicolors = true
+vim.opt.termguicolors = false
+vim.cmd('syntax enable')
 
 vim.cmd([[
   highlight Normal guibg=none ctermbg=none
@@ -18,6 +19,8 @@ vim.pack.add{
   { src = 'https://github.com/lambdalisue/vim-fern' },  -- TODO: remove and switch to ranger integration if possible
   { src = 'https://github.com/mhinz/vim-startify' },
   { src = 'https://github.com/lambdalisue/fern-git-status.vim' },
+  { src = 'https://github.com/lewis6991/gitsigns.nvim' },
+  { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
 }
 
 vim.lsp.config.bashls = {
@@ -43,6 +46,39 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
+require("nvim-treesitter").setup({})
+require("nvim-treesitter").install({
+	"bash",
+	"comment",
+	"css",
+	"diff",
+	"dockerfile",
+	"gitignore",
+	"html",
+	"ini",
+	"javascript",
+	"jsdoc",
+	"json",
+	-- "jsonc",
+	"lua",
+	"make",
+	"markdown",
+	"markdown_inline",
+	"nginx",
+	"proto",
+	"python",
+	"query",
+	"regex",
+	"scss",
+	"sql",
+	"terraform",
+	"toml",
+	"tsx",
+	"typescript",
+	"xml",
+	"yaml",
+})
+
 -- TODO: rewrite
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
   pattern = { '*/playbooks/*.yml', '*/roles/*/tasks/*.yml', '*/roles/*/handlers/*.yml', 'playbook.yml' },
@@ -56,7 +92,7 @@ vim.g.startify_lists = { -- Only show Sessions and Recent files
   { type = 'files',     header = { 'Recent files' } },
 }
 vim.g.startify_custom_header = {} -- Remove header text
-vim.g.startify_session_number = 5 -- Limit recent sessions count globally
+vim.g.startify_session_number = 10 -- Limit recent sessions count globally
 vim.g.startify_files_number = 5 -- Limit recent files count globally
 vim.g.startify_enable_special = 0 -- Disable the standard [q] quit entry at the bottom
 
