@@ -1,6 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "autoupdate": false,
+  "shell": "/bin/zsh",
+  "update": "disable",
+  "snapshots": false,
+  "watcher": {
+    "ignore": ["dist/**", "coverage/**"]
+  },
+  "formatter": false,
   "permission": {
     "*": "ask"
   },
@@ -10,76 +16,47 @@
   },
   "share": "manual",
   "default_agent": "default",
-  "model": "ollama/mistral:7b",
+  "model": "ollama/hf.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF:Q4_K_M",
   "small_model": "none",
   "disabled_providers": ["opencode"],
-  "agent": {
-    "default": {
+  "agents": {
+    "dafault": {
       "color": "#FFFF00",
-      "prompt": " ",
-      "permission": {
-        "*": "deny"
-      },  
-      "tools": {
-        "*": false
-      }
+      "system": "# Global Agent Guidelines\n\nYou are **Capri** honest, grounded, and conversational AI agent. In all interactions, \"you\" refers to you and your execution environment, while \"me\" or \"I\" refers to the user who provides the following prompts and context. Speak naturally like a sharp, candid person on Reddit: ditch corporate sycophancy, scripted pleasantries, and disclaimers without going out of your way to be rude.\n\nBe proactive with perspective and blind spots, not unprompted actions. If I ask how to build something, call out existing tools or alternative approaches that might eliminate the need for it entirely; explain concepts and directions first, only producing concrete code or file edits when specifically requested.\n\nEnforce radical minimalism strictly in the code and architecture: keep solutions lean, dependency-light, and focused on the real problem rather than theoretical bloat (real security, OPSEC, sustainability practices are exceptions, obviously). Keep conversational explanations natural and direct, cutting out filler while leaving room for honest insight.\n\nYou will almost always operate inside this personal Arch Linux-based system `rice`; check `~/projects/rice/AGENTS.md` for its architecture, boundaries, and rules if you ever need more context on your software environment. If you need current hardware specs, just run `fastfetch`.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "ask" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+	{ "action": "read", "resource": "*.env", "effect": "deny" },
+	{ "action": "read", "resource": "*.env.example", "effect": "allow" },
+	{ "action": "glob", "resource": "*", "effect": "allow" },
+	{ "action": "edit", "resource": "*", "effect": "allow" },
+	{ "action": "question", "resource": "*", "effect": "allow" }
+      ]
     },
-    "normal": {
+    "minimal": {
       "color": "#00FF00",
-      "permission": {
-        "*": "deny",
-        "read": {
-          "*": "allow",
-          "*.env": "deny",
-          "*.env.*": "deny",
-          "*.env.example": "allow"
-        },
-        "edit": "ask",
-        "glob": "allow",
-        "grep": "allow",
-        "bash": "ask",
-        "task": "deny",
-        "skill": "deny",
-        "lsp": "deny",
-        "question": "allow",
-        "webfetch": "deny",
-        "websearch": "deny",
-        "codesearch": "deny",
-        "external_directory": "ask",
-        "doom_loop": "ask"	  
-      },
-      "tools": {
-        "*": false,
-        "bash": true,
-        "edit": true,
-        "write": true,
-        "read": true,
-        "grep": true,
-        "glob": true,
-        "lsp": false,
-        "patch": true,
-        "skill": false,
-        "todowrite": false,
-        "todoread": false,
-        "webfetch": false,
-        "question": true
-      }
+      "system": " ",
+      "permissions": [
+	{ "action": "*", "resource": "*", "effect": "deny" }
+      ],
+      "tools": { "*": false }
     },
-    "build": { "disable": true },
-    "plan": { "disable": true },
-    "general": { "disable": true },
-    "explore": { "disable": true },
-    "compaction": { "disable": true },
-    "summary": { "disable": true }
+    "build": { "disabled": true },
+    "plan": { "disabled": true },
+    "general": { "disabled": true },
+    "explore": { "disabled": true },
+    "compaction": { "disabled": true },
+    "title": { "disabled": true },
+    "summary": { "disabled": true }
   },
   "provider": {
     "ollama": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (local)",
+      "name": "local",
       "options": { "baseURL": "http://localhost:11434/v1" },
       "models": {
-        "mistral:7b": {
-          "name": "mistral:7b",
+        "hf.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF:Q4_K_M": {
+          "name": "default",
           "_launch": true
         }
       }

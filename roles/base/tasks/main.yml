@@ -64,6 +64,7 @@
           - unzip # .zip files unarchive
           - mat2 # TODO: consider alternatives
           - imagemagick
+          - opencode
         # base development tools
           - plantuml
           - hurl # curl automation
@@ -112,9 +113,7 @@
     - name: Check which AUR packages are already installed
       vars:
         aur_packages:
-          - opencode-bin
           - models-bin
-          - pi-coding-agent
           - vscode-langservers-extracted
           - ansible-language-server
       ansible.builtin.command:
