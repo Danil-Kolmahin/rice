@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# TODO: rewrite all
+
+YEAR=$(date +%Y)
+MONTH=$(date +%m)
+DAY=$(date +%d)
+DATE_HUMAN=$(date +"%Y-%m-%d (%A)")
+
+DIARY_DIR="$HOME/notes/diary/$YEAR/$MONTH"
+FILE="$DIARY_DIR/$DAY.md"
+TEMPLATE_FILE="$HOME/notes/diary/template.md"
+
+mkdir -p "$DIARY_DIR"
+
+if [ ! -f "$FILE" ]; then
+    if [ -f "$TEMPLATE_FILE" ]; then
+        sed "s/{{DATE}}/$DATE_HUMAN/g" "$TEMPLATE_FILE" > "$FILE"
+    else
+        echo "# Diary - $DATE_HUMAN" > "$FILE"
+    fi
+fi
+
+${EDITOR} "$FILE"
