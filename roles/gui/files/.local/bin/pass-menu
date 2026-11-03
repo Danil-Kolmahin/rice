@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+shopt -s nullglob globstar
+
+# TODO: rewrite all
+
+foreground_color=$(_system_color CF_WHITE_BR)
+background_color=$(_system_color C0_BLACK)
+
+entries_root="$XDG_DATA_HOME"/pass
+entries=("$entries_root"/**/*.gpg)
+entries=("${entries[@]#"$entries_root"/}")
+entries=("${entries[@]%.gpg}")
+
+secret=$(printf '%s\n' "${entries[@]}" | wmenu \
+    -N $background_color -n $foreground_color \
+    -M $background_color -m $foreground_color \
+    -S $foreground_color -s $background_color \
+    -i \
+    -p "secret:" \
+    -f "IBM Plex Mono 13" "$@") # TODO: $FONT
+
+[[ -n $secret ]] || exit
+
+passphrase=$(wmenu -P \
+    -N "$background_color" -n "$foreground_color" \
+    -M "$background_color" -m "$foreground_color" \
+    -S "$foreground_color" -s "$background_color" \
+    -p "passphrase:" \
+    -f "IBM Plex Mono 13" </dev/null) # TODO: $FONT
+
+[[ -n $passphrase ]] || exit
+
+gpg --batch --pinentry-mode loopback --passphrase "$passphrase" -d "$entries_root/$secret.gpg" 2>/dev/null | awk 'NR==1 {printf "%s", $0; exit}' | wl-copy

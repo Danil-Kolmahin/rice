@@ -134,9 +134,9 @@
       when: missing_packages | length > 0
       become: true
 
-    # - name: Set pinentry-curses for gnupg
-    #   ansible.builtin.lineinfile:
-    #     path: "/home/{{ ansible_user }}/.local/share/gnupg/gpg-agent.conf"
-    #     line: 'pinentry-program /usr/bin/pinentry-curses # TODO: hide password length'
-    #     create: true
-    #     mode: '0600'
+    - name: Set pinentry-curses for gnupg
+      ansible.builtin.lineinfile:
+        path: "/home/{{ ansible_user }}/.local/share/gnupg/gpg-agent.conf"
+        line: 'pinentry-program /usr/bin/pinentry-curses' # TODO: hide password length
+        create: true
+        mode: '0600'

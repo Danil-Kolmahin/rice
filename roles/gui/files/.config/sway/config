@@ -275,7 +275,7 @@ bindsym $mod+c exec clipboard-menu
 bindsym $mod+u exec pick-emoji
 # Open temp browser
 bindsym $mod+t exec br-tmp
-
+bindsym $mod+x exec pass-menu
 bindsym $mod+p exec switch-power-profile
 
 bindsym $mod+z exec swaylock
