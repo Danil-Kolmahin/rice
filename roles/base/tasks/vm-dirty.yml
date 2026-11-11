@@ -1,0 +1,17 @@
+# TODO: adjust limits dynamically depending on hardware (e.g. RAM, SSD generation)
+- name: Configure sysctl rule for vm dirty memory limits
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-vm-dirty.conf
+    content: |
+      vm.dirty_background_bytes = {{ 64 * 1024 * 1024 }}
+      vm.dirty_bytes = {{ 256 * 1024 * 1024 }}
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+
+# TODO: check if instant apply correct and needed
+# - name: Apply sysctl settings immediately
+#   ansible.builtin.command:
+#     cmd: sysctl -p /etc/sysctl.d/99-vm-dirty.conf
+#   become: true

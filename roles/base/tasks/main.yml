@@ -111,6 +111,9 @@
     - name: Configure swap
       ansible.builtin.import_tasks: swap.yml
 
+    - name: Configure vm-dirty
+      ansible.builtin.import_tasks: vm-dirty.yml
+
     - name: Check which AUR packages are already installed
       vars:
         aur_packages:
