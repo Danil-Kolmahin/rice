@@ -9,6 +9,8 @@ vim.cmd([[
   highlight SignColumn guibg=none ctermbg=none
 ]])
 
+vim.opt.clipboard = "unnamedplus"
+
 vim.o.autocomplete = true
 vim.opt.complete:append('o')
 vim.opt.completeopt = { 'menuone', 'noselect' }
