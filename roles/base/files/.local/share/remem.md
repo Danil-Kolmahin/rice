@@ -66,10 +66,14 @@ tar -xf backup.tar.gz
 tar -tvf backup.tar.gz
 
 # qemu/kvm archlinux VM - UEFI (secure boot off)
+sudo virsh net-define /etc/libvirt/qemu/networks/default.xml # TODO: test wether needed on new system
+sudo virsh net-start default # TODO: test wether needed on new system
+sudo virsh net-autostart defaulti # TODO: test wether needed on new system
+
 virt-install \
   --name mirror \
   --osinfo archlinux \
-  --cdrom $HOME/downloads/archlinux-x86_64.iso \
+  --cdrom /var/lib/libvirt/images/archlinux-x86_64.iso \
   --disk size=50 \
   --memory 4096 \
   --vcpus 1 \
@@ -80,11 +84,14 @@ virt-install \
 
 nohup virt-viewer mirror &
 
+passwd # inside vm
+systemctl enable --now sshd # inside vm
+
 # qemu/kvm windows 10 VM - UEFI (secure boot off)
 virt-install \
   --name win10 \
   --osinfo win10 \
-  --cdrom $HOME/downloads/Win10_22H2_English_x64v1.iso \
+  --cdrom /var/lib/libvirt/images/Win10_22H2_English_x64v1.iso \
   --disk size=80 \
   --memory 16384 \
   --vcpus 8,sockets=1,cores=4,threads=2 \
@@ -98,7 +105,7 @@ https://github.com/virtio-win/kvm-guest-drivers-windows # install inside vm
 virsh list --all
 virsh start mirror
 virt-viewer mirror
-virsh console mirror
+ssh se@$(virsh domifaddr mirror | awk '/ipv4/ {split($4, a, "/"); print a[1]; exit}')
 virsh destroy mirror
 virsh undefine mirror --remove-all-storage --nvram
 

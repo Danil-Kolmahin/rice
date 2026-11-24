@@ -5,6 +5,12 @@ set -euo pipefail
 
 VM="mirror"
 
+sudo iptables -C FORWARD -i virbr0 -j ACCEPT 2>/dev/null || \
+    sudo iptables -I FORWARD -i virbr0 -j ACCEPT
+
+sudo iptables -C FORWARD -o virbr0 -j ACCEPT 2>/dev/null || \
+    sudo iptables -I FORWARD -o virbr0 -j ACCEPT
+
 if virsh list --state-running | grep -q "$VM"; then
     virsh destroy "$VM"
 else

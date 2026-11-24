@@ -67,6 +67,7 @@ rice/
 │   ├── base/                 # Core CLI/TUI system: base utilities, yay/aur, swap, maintenance, nvim
 │   ├── gui/                  # Graphical environment: Sway, Alacritty, Qutebrowser, local search
 │   ├── vivobook-laptop/      # Machine-specific quirks: audio firmware, hardware workarounds
+│   ├── vm-platform/          # VM guest platform setup: openssh, sshd (tag: platform-specific)
 │   ├── vm/                   # QEMU / KVM / libvirt stack (tag: vm-emulation, never by default)
 │   ├── games/                # Gaming stack & multilib (tag: games, never by default)
 │   └── local-llm/            # Local LLM service & acceleration (tag: local-llm, never by default)
@@ -79,6 +80,7 @@ rice/
   - `bootstrap`: Initial base system prep, core users, shells, display manager.
   - `base`: Core headless utilities, daemons, AUR helper, editor setup.
   - `gui`: Desktop compositor, terminal, browser, notification daemon (`never` by default unless specified).
+  - `platform-specific`: Platform tier configuration (e.g. VM guest services).
   - `machine-specific`: Hardware-conditional role inclusion.
   - `private`: External hook for `../private-rice` containing non-public variables and assets.
   - Optional feature sets tagged with `never`: `vm-emulation`, `games`, `local-llm` (and future `server` / `orchestrator` profiles).

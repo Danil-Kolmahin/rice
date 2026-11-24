@@ -38,3 +38,5 @@ export BOOKMARKS_DIR="$HOME/notes/web-marks"
 export ELECTRON_OZONE_PLATFORM_HINT=auto # instead of --ozone-platform=wayland for apps like vscode
 
 export GPG_TTY=$(tty)
+
+export LIBVIRT_DEFAULT_URI="qemu:///system"

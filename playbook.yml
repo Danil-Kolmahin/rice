@@ -31,6 +31,12 @@
       when: "'vivobook' in ansible_product_name | lower"
       tags: machine-specific
 
+    - name: Virtual machine platform specific configuration
+      ansible.builtin.import_role:
+        name: vm-platform
+      when: ansible_virtualization_role == 'guest'
+      tags: platform-specific
+
     - name: Check if non-public configs exists
       ansible.builtin.stat:
         path: ../private-rice
