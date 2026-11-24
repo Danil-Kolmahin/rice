@@ -120,6 +120,7 @@
           - models-bin
           - vscode-langservers-extracted
           - ansible-language-server
+          - tty-clock
       ansible.builtin.command:
         cmd: "pacman -Qi {{ item }}"
       loop: "{{ aur_packages }}"
