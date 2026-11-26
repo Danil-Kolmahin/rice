@@ -31,6 +31,7 @@
           - wireplumber # pipewire helper
           - pipewire-pulse # pipewire helper - pulseaudio replacement
           - brightnessctl # backlight/screen brightness manager
+          - wiremix # wireplumber sound control tui
           - openssh # ssh/scp/sftp
           - bluez # bluetooth
           - bluez-utils # bluez cli
