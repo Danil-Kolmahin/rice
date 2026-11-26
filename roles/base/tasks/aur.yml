@@ -28,6 +28,7 @@
         makepkg -si --noconfirm
         '
       args:
+        chdir: /home/aur_builder
         executable: /bin/bash
         creates: /usr/bin/yay
       become: true
